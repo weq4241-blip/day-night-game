@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>رحلة المستكشف الصغير: الليل والنهار</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EAF7FF;--card:#FFFFFF;--ink:#2B4A6F;--mute:#5F7FA3;--gold:#FFD84D;--gold2:#F2B705;--orange:#FF8A3D;--blue:#3F8FE8;--soft:#EAF6FF;--softb:#A9D8F5;--line:#BFE6FF;--ok:#1E9E6A;--okbg:#DFF8EA;--bad:#E5484D;--badbg:#FFE7E7;--tool:#FFF4C2;--mint:#8EE3C8;--pink:#FFC2D4;--lav:#D9CCFF;
+color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;min-height:100%;background:var(--bg) linear-gradient(180deg,#CDEEFF 0%,#EAF7FF 38%,#FFF8DC 100%) fixed;color:var(--ink);font-family:"Cairo","Segoe UI",Tahoma,sans-serif;font-size:18px;line-height:1.6}
+#app{max-width:980px;margin:0 auto;padding:14px 16px 40px}
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--card);border:3px solid var(--line);border-radius:40px;padding:6px 20px;font-weight:700}
+.bar .sp{margin-inline-start:auto}
+.card{background:var(--card);border:3px solid var(--line);border-radius:26px;box-shadow:0 6px 0 #A9D8F5;padding:18px 22px;margin-top:14px}
+h1{font-size:clamp(34px,7vw,58px);margin:0;color:var(--orange);font-weight:900;line-height:1.2}
+h2{font-size:clamp(22px,4vw,30px);margin:0 0 6px;color:var(--blue);font-weight:900}
+.btn{font-family:inherit;font-size:20px;font-weight:900;border:0;border-radius:18px;padding:10px 26px;background:var(--gold);color:#5a4300;box-shadow:0 4px 0 var(--gold2);cursor:pointer}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--gold2)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible,.opt:focus-visible,input:focus-visible{outline:4px solid var(--blue);outline-offset:2px}
+.ghost{background:var(--tool);box-shadow:0 4px 0 #F6DD7A}
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}.c{text-align:center;justify-content:center}
+.opt{display:flex;align-items:center;gap:12px;width:100%;font-family:inherit;font-size:22px;font-weight:700;text-align:start;border:3px solid var(--softb);background:var(--soft);color:var(--ink);border-radius:16px;padding:10px 16px;margin-top:10px;cursor:pointer}
+.opt i{font-style:normal;background:var(--blue);color:#fff;border-radius:50%;min-width:34px;height:34px;text-align:center;line-height:34px;font-size:17px}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.bad{border-color:var(--bad);background:var(--badbg);opacity:.7}.opt:disabled{cursor:default}
+.fb{border-radius:16px;padding:10px 16px;font-weight:700;margin-top:12px}.fb.g{background:var(--okbg);border:3px solid var(--ok);color:var(--ok)}.fb.r{background:var(--badbg);border:3px solid var(--bad);color:var(--bad)}
+.tl{height:10px;border-radius:6px;background:var(--soft);overflow:hidden;margin-top:12px}.tl b{display:block;height:100%;background:var(--orange);transition:width 1s linear}
+.map{position:relative;display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;margin-top:18px}
+.gate{flex:1 1 180px;text-align:center;background:var(--card);border:3px solid var(--softb);border-radius:20px;padding:14px 8px;font-weight:900;font-family:inherit;color:var(--ink);cursor:pointer}
+.gate[disabled]{border-color:#9aa0ae;opacity:.75;cursor:not-allowed}.gate.done{border-color:var(--ok);background:var(--okbg)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.tools .btn{font-size:16px;padding:6px 14px}
+.g2{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}@media(max-width:720px){.g2{grid-template-columns:1fr}}
+input[type=text]{font-family:inherit;font-size:22px;padding:10px 16px;border-radius:14px;border:3px solid var(--softb);background:var(--card);color:var(--ink);width:min(380px,100%)}
+input[type=range]{width:min(420px,100%);accent-color:var(--orange)}
+.ov{position:fixed;inset:0;background:rgba(60,110,160,.45);display:flex;align-items:center;justify-content:center;padding:20px;z-index:9}
+.ov .card{max-width:480px;text-align:center}
+table{border-collapse:collapse;margin:10px auto}td,th{padding:6px 18px;border-bottom:2px solid var(--soft)}th{color:var(--blue)}
+.pop{animation:pop .5s}@keyframes pop{0%{transform:scale(.7)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.pop{animation:none}.tl b{transition:none}}
+</style>
+</head>
+<body>
+<div id="deco"></div><div id="app"></div>
+<script>
+// ---------- art (SVG) ----------
+const star=(s=24,c="#FFC81E")=>{let p=[];for(let i=0;i<10;i++){const r=i%2?4.3:10,a=-Math.PI/2+i*Math.PI/5;p.push((12+r*Math.cos(a)).toFixed(1)+","+(12.5+r*Math.sin(a)).toFixed(1))}return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><polygon points="${p.join(" ")}" fill="${c}" stroke="#E09A00" stroke-width="1" stroke-linejoin="round"/></svg>`};
+const sun=(s=100)=>{let r="";for(let a=0;a<360;a+=30)r+=`<polygon points="50,2 56,16 44,16" fill="#FF9F1C" transform="rotate(${a} 50 50)"/>`;return `<svg width="${s}" height="${s}" viewBox="0 0 100 100" aria-hidden="true">${r}<circle cx="50" cy="50" r="30" fill="#FFC81E" stroke="#F08A00" stroke-width="3"/><circle cx="40" cy="46" r="4" fill="#3b2a1a"/><circle cx="60" cy="46" r="4" fill="#3b2a1a"/><ellipse cx="33" cy="56" rx="5" ry="3.2" fill="#FF6F91"/><ellipse cx="67" cy="56" rx="5" ry="3.2" fill="#FF6F91"/><path d="M42 58Q50 67 58 58" stroke="#3b2a1a" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`};
+const moon=(s=90)=>`<svg width="${s}" height="${s}" viewBox="0 0 100 100" aria-hidden="true"><path d="M62 6A44 44 0 1 0 62 94A34 34 0 1 1 62 6Z" fill="#FFD95A" stroke="#E0A800" stroke-width="3"/><circle cx="30" cy="40" r="3.5" fill="#3b2a1a"/><circle cx="44" cy="50" r="3.5" fill="#3b2a1a"/><path d="M30 62Q38 70 46 63" stroke="#3b2a1a" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="25" cy="52" rx="4" ry="2.6" fill="#FF6F91"/><path d="M60 10L74 2L72 20Z" fill="#3D4FB5"/></svg>`;
+const kid=(s=100)=>`<svg width="${s}" height="${s}" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="42" r="22" fill="#FFD3A8" stroke="#C88B5A" stroke-width="2"/><path d="M26 40Q28 16 50 16Q72 16 74 40Q62 28 50 30Q38 28 26 40Z" fill="#3b2a1a"/><rect x="30" y="30" width="40" height="7" rx="3" fill="#3D4FB5"/><circle cx="42" cy="46" r="2.8" fill="#222"/><circle cx="58" cy="46" r="2.8" fill="#222"/><path d="M43 54Q50 60 57 54" stroke="#222" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M26 98Q28 70 50 68Q72 70 74 98Z" fill="#2EC4B6"/></svg>`;
+const key=(s=60)=>`<svg width="${s}" height="${s}" viewBox="0 0 60 60" aria-hidden="true"><circle cx="18" cy="22" r="13" fill="#FFC81E" stroke="#E09A00" stroke-width="3"/><circle cx="18" cy="22" r="5" fill="#FFF8E7"/><rect x="28" y="19" width="28" height="7" rx="3" fill="#FFC81E" stroke="#E09A00" stroke-width="2.5"/><rect x="44" y="26" width="6" height="10" fill="#FFC81E" stroke="#E09A00" stroke-width="2"/></svg>`;
+const lock=(s=44)=>`<svg width="${s}" height="${s}" viewBox="0 0 40 40" aria-hidden="true"><path d="M12 18V12A8 8 0 0 1 28 12V18" stroke="#7a7f8c" stroke-width="4" fill="none"/><rect x="7" y="17" width="26" height="19" rx="4" fill="#9aa0ae"/><circle cx="20" cy="26" r="3" fill="#555"/></svg>`;
+const badge=(s=90,c="#FF9F1C")=>`<svg width="${s}" height="${s}" viewBox="0 0 80 80" aria-hidden="true"><path d="M24 50L16 76L30 70L38 78L40 52Z M56 50L64 76L50 70L42 78L40 52Z" fill="#E63946"/><circle cx="40" cy="34" r="26" fill="${c}" stroke="#fff" stroke-width="4"/><g transform="translate(26 20)">${star(28,"#fff")}</g></svg>`;
+function globe(s=190,rot=0,night=false,axis=true){const cont=`<path d="M30 30Q42 22 48 32Q44 44 34 46Q24 42 30 30Z M54 52Q68 46 74 58Q70 74 58 72Q50 64 54 52Z M60 26Q70 24 72 32Q66 36 60 26Z" fill="#59C36A"/>`;const o=((rot%100)+100)%100;return `<svg width="${s}" height="${s}" viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="gc"><circle cx="50" cy="50" r="38"/></clipPath></defs><circle cx="50" cy="50" r="38" fill="#2E86DE" stroke="#1B5FA8" stroke-width="2.5"/><g clip-path="url(#gc)"><g transform="translate(${o-100} 0)">${cont}</g><g transform="translate(${o} 0)">${cont}</g><g transform="translate(${o+100} 0)">${cont}</g>${night?'<rect x="50" y="0" width="60" height="100" fill="#4A5BC0" opacity="0.6"/>':''}</g>${axis?'<g transform="rotate(23 50 50)"><line x1="50" y1="2" x2="50" y2="98" stroke="#E63946" stroke-width="2.5" stroke-dasharray="5 3"/><circle cx="50" cy="3" r="2.6" fill="#E63946"/><circle cx="50" cy="97" r="2.6" fill="#E63946"/></g>':''}</svg>`}
+function clock(s=200,h=0){const t=[...Array(24)].map((_,i)=>`<line x1="50" y1="14" x2="50" y2="20" stroke="#3D4FB5" stroke-width="2" transform="rotate(${i*15} 50 50)"/>`).join("");return `<svg width="${s}" height="${s}" viewBox="0 0 100 100" role="img" aria-label="ساعة من 24 ساعة"><circle cx="50" cy="50" r="40" fill="#FFE7A3" stroke="#3D4FB5" stroke-width="4"/><path d="M50 10A40 40 0 0 1 50 90Z" fill="#8A97F0"/>${t}<circle cx="70" cy="50" r="8" fill="#FFD95A"/><circle cx="30" cy="50" r="8" fill="#FFC81E" stroke="#F08A00" stroke-width="2"/><line x1="50" y1="50" x2="50" y2="20" stroke="#E63946" stroke-width="4" stroke-linecap="round" transform="rotate(${h*15} 50 50)"/><circle cx="50" cy="50" r="4" fill="#222"/></svg>`}
+
+const cloudS=(w=120,c="#BFE3FF")=>`<svg width="${w}" height="${w*0.6}" viewBox="0 0 100 60" aria-hidden="true"><path d="M20 54A16 16 0 0 1 22 22A22 22 0 0 1 66 18A18 18 0 0 1 80 54Z" fill="${c}" stroke="#fff" stroke-width="3"/></svg>`;
+document.getElementById("deco").innerHTML=`<div aria-hidden="true" style="position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden"><div style="position:absolute;top:14px;left:12px;opacity:.9">${sun(86)}</div><div style="position:absolute;top:70px;right:6%;opacity:.9">${cloudS(120)}</div><div style="position:absolute;bottom:60px;left:5%;opacity:.8">${cloudS(150,"#FFC2D4")}</div><div style="position:absolute;bottom:20px;right:4%;opacity:.85">${moon(70)}</div></div>`;
+// ---------- content ----------
+const L=[
+{n:"بوابة الدوران",badge:"مستكشف الأرض",c:"#5ED3B4",goal:"أن يوضح الطالب سبب حدوث ظاهرة الليل والنهار.",
+ story:"اختفى ضوء الصباح! يسأل شمسوم: لماذا نتبادل أنا وقمرون الظهور؟",info:"تدور الأرض حول محورها (حول نفسها) مرة كل 24 ساعة، مما يؤدي إلى تعاقب الليل والنهار.",task:"spin",
+ qs:[{t:"mc",q:"يحدث تعاقب الليل والنهار نتيجة دوران الأرض حول:",o:["الشمس","محورها (نفسها)","القمر"],a:1,h:"الأرض هي التي تدور، فتذكر أنها تدور حول نفسها."},
+     {t:"mc",q:"الظاهرة التي تنتج عن دوران الأرض حول محورها هي:",o:["تعاقب الليل والنهار","الفصول الأربعة","ظاهرة الخسوف"],a:0,h:"فكّر في ما يتبدل كل 24 ساعة."},
+     {t:"tf",q:"تدور الأرض حول نفسها فتحدث ظاهرة الليل والنهار.",a:true,h:"دوران الأرض حول نفسها هو سبب الليل والنهار."},
+     {t:"tf",q:"يحدث الليل والنهار بسبب دوران الشمس حول الأرض.",a:false,h:"الشمس لا تدور حول الأرض، بل الأرض تدور حول محورها."}]},
+{n:"بوابة المحور",badge:"حارس المحور",c:"#5AA9F0",goal:"أن يستنتج الطالب مفهوم «محور الأرض».",
+ story:"وجد المستكشف خطاً لا يُرى يقف عليه شمسوم، وقال: هذا الخط تدور حوله الأرض.",info:"محور الأرض خط وهمي يمر عبر مركز الأرض من القطب الشمالي إلى القطب الجنوبي وتدور الأرض حوله.",task:"axis",
+ qs:[{t:"mc",q:"محور الأرض هو خط وهمي يمر بين القطبين:",o:["الشرق والغرب","الشمال والجنوب","الأعلى والأسفل"],a:1,h:"انظر إلى الرسم: الخط يصل بين القطبين."},
+     {t:"mc",q:"الخط الوهمي الذي تدور الأرض حوله يُسمى:",o:["خط الاستواء","محور الأرض","مدار السرطان"],a:1,h:"اسم الخط هو ما كتبناه على البطاقة."},
+     {t:"tf",q:"يكون محور الأرض مائلاً بجهة معينة أثناء دورانها.",a:true,h:"لاحظ ميل الخط في الرسم."},
+     {t:"tf",q:"محور الأرض هو خط حقيقي يمكننا رؤيته بالعين المجردة.",a:false,h:"المحور خط وهمي لا يُرى."}]},
+{n:"بوابة الضوء",badge:"صائد الشمس",c:"#FFB74D",goal:"أن يربط الطالب بين موقع الشمس وحدوث النهار والليل.",
+ story:"شمسوم يضيء نصف الأرض فقط، وقمرون ينتظر في النصف المظلم.",info:"الجزء المواجه للشمس من كوكب الأرض يكون نهاراً، بينما الجزء البعيد عن الشمس (في الظل) يكون ليلاً.",task:"light",
+ qs:[{t:"mc",q:"الجزء من كوكب الأرض المواجه للشمس يكون فيه:",o:["ليل","نهار","شتاء"],a:1,h:"انظر إلى الجزء المضيء من الأرض."},
+     {t:"mc",q:"عندما تشرق الشمس في بلدك، يكون الجزء المقابل من كوكب الأرض في حالة:",o:["نهار","ليل","ظهر"],a:1,h:"الجزء المقابل بعيد عن الشمس."},
+     {t:"tf",q:"يكون الجزء البعيد عن الشمس من كوكب الأرض مظلماً ويكون فيه الليل.",a:true,h:"الظل يعني ليلاً."},
+     {t:"tf",q:"تسطع الشمس على كامل كوكب الأرض في نفس الوقت.",a:false,h:"الشمس تضيء نصف الأرض فقط."}]},
+{n:"ساعة الكون",badge:"سيد الزمن",c:"#FF7E9D",goal:"أن يحدد الطالب المدة الزمنية لدورة الأرض الكاملة حول محورها.",
+ story:"بقي المفتاح الأخير! اضبط ساعة الكون ليعود شمسوم وقمرون إلى مواعيدهما.",info:"تستغرق دورة الأرض الكاملة حول محورها يوماً واحداً كاملاً، أي ما يعادل 24 ساعة.",task:"clock",
+ qs:[{t:"mc",q:"تدور الأرض حول محورها دورة كاملة كل:",o:["12 ساعة","24 ساعة","48 ساعة"],a:1,h:"عدّ ساعات القرص كاملة."},
+     {t:"mc",q:"عدد ساعات اليوم الكامل (الليل والنهار معاً) يساوي:",o:["24 ساعة","12 ساعة","36 ساعة"],a:0,h:"اليوم يضم الليل والنهار معاً."},
+     {t:"tf",q:"تستغرق الأرض يوماً كاملاً لتتم دورة واحدة حول محورها.",a:true,h:"الدورة الواحدة = يوم = 24 ساعة."},
+     {t:"tf",q:"تدور الأرض حول محورها مرتين في اليوم الواحد.",a:false,h:"دورة واحدة فقط في اليوم."}]}];
+
+// ---------- state ----------
+const $=s=>document.querySelector(s),app=$("#app");
+let S,mute=false,timer=null;
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function beep(ok){if(mute)return;try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.type="triangle";const f=ok?[660,880]:[300,220];o.frequency.setValueAtTime(f[0],c.currentTime);o.frequency.setValueAtTime(f[1],c.currentTime+.12);g.gain.setValueAtTime(.12,c.currentTime);o.start();o.stop(c.currentTime+.28)}catch(e){}}
+function board(add){let b=[];try{b=JSON.parse(localStorage.getItem("nn_board")||"[]")}catch(e){}if(add){b.push(add);b.sort((x,y)=>y.score-x.score);b=b.slice(0,5);try{localStorage.setItem("nn_board",JSON.stringify(b))}catch(e){}}return b}
+const stars=n=>[0,1,2].map(i=>star(26,i<n?"#FFC81E":"#cfcfcf")).join("");
+const hdr=()=>`<div class="bar"><span>المستوى ${S.lvl+1}/4</span><span>الطالب: ${S.name}</span><span class="sp">النقاط: <b>${S.score}</b></span><span aria-label="النجوم المتبقية">${stars(S.stars)}</span><button class="btn ghost" style="font-size:14px;padding:2px 12px" onclick="mute=!mute;this.textContent=mute?'الصوت: إيقاف':'الصوت: تشغيل'">${mute?'الصوت: إيقاف':'الصوت: تشغيل'}</button></div>`;
+
+// ---------- screens ----------
+function start(){clearInterval(timer);S=null;const b=board();
+app.innerHTML=`<div class="card c" style="margin-top:30px;padding:26px"><div class="row c">${sun(110)}${moon(100)}</div><h1>رحلة المستكشف الصغير</h1><h2 style="margin-top:6px">أنقذ الشمس والقمر: الليل والنهار</h2>
+<p style="color:var(--mute)">اجمع 4 مفاتيح من 4 بوابات وافتح ساعة الكون. 16 سؤالاً، والحد الأقصى 240 نقطة.</p>
+<div class="row c">${kid(90)}${globe(110)}</div><p><label for="nm">اكتب اسمك</label><br><input id="nm" type="text" maxlength="20" placeholder="اسم الطالب" autocomplete="off"></p>
+<button class="btn" onclick="begin()">ابدأ الرحلة</button>
+${b.length?`<h2 style="margin-top:22px">أفضل النتائج على هذا الجهاز</h2><table>${b.map((x,i)=>`<tr><td>${i+1}</td><td>${x.name}</td><td>${x.score}</td></tr>`).join("")}</table>`:""}</div>`}
+function begin(){const n=($("#nm").value||"").trim()||"المستكشف";S={name:n.replace(/[<>&]/g,""),score:0,lvl:0,qi:0,stars:3,open:0,tools:{hint:1,time:1,retry:1},ls:0,correct:0};map()}
+function map(){clearInterval(timer);
+app.innerHTML=hdr()+`<div class="card"><h2>خريطة البوابات</h2><p>افتح البوابات بالترتيب. كل بوابة تمنحك مفتاحاً وشارة.</p><div class="map">${L.map((l,i)=>{const d=i<S.open,o=i===S.open;return `<button class="gate ${d?'done':''}" ${o?`onclick="intro(${i})"`:'disabled'} aria-label="${l.n}">${d?key(50):o?`<span class="pop">${key(50)}</span>`:lock(50)}<div>${i+1}. ${l.n}</div><small>${d?"تمت: "+l.badge:o?"اضغط للدخول":"مقفلة"}</small></button>`}).join("")}</div>
+<div class="tools"><span class="btn ghost" style="cursor:default">نجمة التلميح: ${S.tools.hint}</span><span class="btn ghost" style="cursor:default">ساعة إضافية: ${S.tools.time}</span><span class="btn ghost" style="cursor:default">محاولة ثانية: ${S.tools.retry}</span></div></div>`}
+function intro(i){S.lvl=i;S.qi=0;S.stars=3;S.ls=S.score;S.done=false;const l=L[i];let task="",ctl="";
+if(l.task==="spin"){task="حرّك المنزلق لتدوير الأرض حول نفسها.";ctl=`<div id="art">${globe(200)}</div><input type="range" min="0" max="100" value="0" aria-label="تدوير الأرض" oninput="act(this.value>40);$('#art').innerHTML=globe(200,this.value*1.5)">`}
+if(l.task==="axis"){task="اضغط على بطاقة «محور الأرض» لتضعها على الخط الوهمي.";ctl=`<div class="row c"><div id="art">${globe(200)}</div><button class="btn" style="background:#FF7E9D;color:#fff;box-shadow:0 4px 0 #D95A7B" onclick="this.textContent='وُضعت على المحور';this.disabled=true;act(true);$('#art').innerHTML=globe(200)+'<div style=&quot;color:#E63946;font-weight:900&quot;>محور الأرض</div>'">محور الأرض</button></div>`}
+if(l.task==="light"){task="أدر الأرض بالمنزلق لترى الجزء المضيء (نهار) والجزء المظلم (ليل).";ctl=`<div class="row c">${moon(70)}<div id="art">${globe(200,0,true,false)}</div>${sun(90)}</div><input type="range" min="0" max="100" value="0" aria-label="تدوير الأرض" oninput="act(this.value>30);$('#art').innerHTML=globe(200,this.value*1.5,true,false)"><div class="row c"><span class="fb g">الجزء المضيء: نهار</span><span class="fb" style="background:#6B7BE0;color:#fff">الجزء المظلم: ليل</span></div>`}
+if(l.task==="clock"){task="حرّك العقرب حتى تكتمل 24 ساعة.";ctl=`<div id="art">${clock(210,0)}</div><div id="hh" style="font-weight:900">الساعات: 0</div><input type="range" min="0" max="24" value="0" aria-label="ساعات اليوم" oninput="act(this.value>=24);$('#art').innerHTML=clock(210,+this.value);$('#hh').textContent='الساعات: '+this.value">`}
+app.innerHTML=hdr()+`<div class="card"><h2>المستوى ${i+1}: ${l.n}</h2><p><b>الهدف:</b> ${l.goal}</p><div class="row">${i%2?sun(70):moon(70)}<p style="flex:1;min-width:220px"><b>القصة:</b> ${l.story}</p></div>
+<div class="fb g" style="background:var(--soft);border-color:var(--softb);color:var(--ink)"><b>كارت المعلومة:</b> ${l.info}</div></div>
+<div class="card c"><h2>المهمة</h2><p>${task}</p>${ctl}<p><button class="btn" id="go" disabled onclick="ques()">ابدأ الأسئلة</button></p></div>`}
+function act(ok){const b=$("#go");if(b)b.disabled=!ok}
+function ques(){S.cur=L[S.lvl].qs[S.qi];const q=S.cur;S.att=0;S.res=false;S.wrongThis=false;
+S.opts=q.t==="mc"?sh(q.o.map((x,i)=>({x,ok:i===q.a}))):[{x:"صح",ok:q.a===true},{x:"خطأ",ok:q.a===false}];S.dead=new Set();S.time=20;draw();clearInterval(timer);
+timer=setInterval(()=>{if(S.res)return;S.time--;const t=$("#tm");if(t)t.style.width=Math.max(0,S.time*5)+"%";if(S.time<=0)wrong(-1,true)},1000)}
+function draw(msg){const q=S.cur,l=L[S.lvl],L4=["أ","ب","ج"];
+app.innerHTML=hdr()+`<div class="g2"><div><div class="card"><small style="color:var(--blue);font-weight:700">${l.n}: سؤال ${S.qi+1} من 4</small><div style="font-size:clamp(20px,3.6vw,28px);font-weight:900;line-height:1.5">${q.q}</div><div class="tl" aria-hidden="true"><b id="tm" style="width:${S.time*5}%"></b></div></div>
+<div role="group" aria-label="الإجابات">${S.opts.map((o,i)=>`<button class="opt ${S.res&&o.ok?'ok':''} ${S.dead.has(i)?'bad':''}" ${S.res||S.dead.has(i)?'disabled':''} onclick="pick(${i})">${q.t==="mc"?`<i>${L4[i]}</i>`:""}${o.x}</button>`).join("")}</div>
+<div id="fbk" aria-live="polite">${msg||""}</div>
+<div class="tools"><button class="btn ghost" ${!S.res&&q.t==="mc"&&S.tools.hint&&S.opts.length-S.dead.size>2?'':'disabled'} onclick="hint()">نجمة التلميح (${S.tools.hint})</button><button class="btn ghost" ${S.res||!S.tools.time?'disabled':''} onclick="S.time+=10;S.tools.time=0;draw()">ساعة إضافية (${S.tools.time})</button><button class="btn ghost" ${S.wrongThis&&S.tools.retry&&S.stars<3?'':'disabled'} onclick="S.stars++;S.tools.retry=0;draw()">محاولة ثانية (${S.tools.retry})</button>${S.res?`<button class="btn sp" style="margin-inline-start:auto" onclick="nextQ()">${S.qi===3?'إنهاء البوابة':'التالي'}</button>`:""}</div></div>
+<div class="card c" style="align-self:start">${S.lvl===0?globe(170,S.qi*30):S.lvl===1?globe(170,S.qi*20):S.lvl===2?globe(170,S.qi*30,true,false):clock(170,S.qi*6)}<p style="color:var(--mute);font-weight:700;margin:6px 0 0">${["تدور الأرض مرة كل 24 ساعة","المحور خط وهمي بين القطبين","نصف الأرض مضيء ونصفها مظلم","اليوم الكامل = 24 ساعة"][S.lvl]}</p></div></div>`}
+function pick(i){if(S.res)return;const o=S.opts[i];
+if(o.ok){const p=S.att===0?10:5;S.score+=p;S.correct++;S.res=true;beep(true);draw(`<div class="fb g pop">إجابة صحيحة! +${p} نقاط. ${S.att===0?"أحسنت يا مستكشف!":"محاولة موفقة!"}</div>`)}else wrong(i,false)}
+function wrong(i,to){S.stars--;S.att++;S.wrongThis=true;beep(false);const q=S.cur;if(i>=0)S.dead.add(i);
+if(S.stars<=0){S.res=true;clearInterval(timer);return fail()}
+if(q.t==="mc"&&S.att<2&&S.opts.length-S.dead.size>1){S.time=Math.max(S.time,10);return draw(`<div class="fb r">${to?"انتهى الوقت! ":"إجابة خاطئة! "}تفقد نجمة. تلميح: ${q.h} <br>لك محاولة أخرى (+5 نقاط).</div>`)}
+S.res=true;draw(`<div class="fb r">${to?"انتهى الوقت! ":"إجابة خاطئة! "}تفقد نجمة. الإجابة الصحيحة موضّحة بالأخضر. ${q.h}</div>`)}
+function hint(){const w=S.opts.map((o,i)=>i).filter(i=>!S.opts[i].ok&&!S.dead.has(i));if(w.length>1||(w.length&&!S.dead.size)){S.dead.add(w[0]);S.tools.hint=0;draw()}}
+function fail(){app.insertAdjacentHTML("beforeend",`<div class="ov" role="alertdialog"><div class="card"><h2>انتهت النجوم</h2><div>${sun(80)}</div><p>لا بأس! اقرأ كارت المعلومة وحاول المستوى من جديد، ولا يوجد أي عقاب.</p><button class="btn" onclick="S.score=S.ls;intro(S.lvl)">إعادة المستوى</button></div></div>`)}
+function nextQ(){if(S.qi<3){S.qi++;ques()}else endLvl()}
+function endLvl(){clearInterval(timer);const l=L[S.lvl];S.score+=20;S.open=S.lvl+1;const last=S.lvl===3;
+app.innerHTML=hdr()+`<div class="card c"><h2>أحسنت! أنهيت ${l.n}</h2><div class="row c pop">${key(100)}${badge(110,l.c)}</div><h2>شارة: ${l.badge}</h2><p>نقاط المستوى: ${S.score-S.ls} (بما فيها مكافأة +20)<br>المجموع حتى الآن: <b>${S.score}</b></p><button class="btn" onclick="${last?'final()':'map()'}">${last?'افتح ساعة الكون':'العودة إلى الخريطة'}</button></div>`}
+function final(){const gold=S.score>=200;board({name:S.name,score:S.score});const b=board();
+app.innerHTML=`<div class="card c" style="margin-top:24px;border-width:5px"><h2>شهادة مستكشف الليل والنهار</h2><div class="row c pop">${sun(100)}${badge(120,gold?"#FFC81E":"#2EC4B6")}${moon(90)}</div><h1 style="font-size:clamp(28px,6vw,44px)">${S.name}</h1><p style="font-size:22px">فتحت ساعة الكون بنجاح!<br>النقاط: <b>${S.score}</b> من 240 ${gold?`<br><b style="color:var(--orange)">الشارة الذهبية: نجم الليل والنهار</b>`:"<br>اجمع 200 نقطة أو أكثر لتنال الشارة الذهبية."}</p>
+<table><tr><th>الترتيب</th><th>الاسم</th><th>النقاط</th></tr>${b.map((x,i)=>`<tr><td>${i+1}</td><td>${x.name}</td><td>${x.score}</td></tr>`).join("")}</table><button class="btn" onclick="start()">العب من جديد</button></div>`}
+start();
+</script>
+</body>
+</html>
